@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Payment Submitted - MarketPay{% endblock %}
+{% block content %}
+<div class="max-w-md mx-auto bg-white p-6 rounded shadow mt-10 text-center">
+  <h2 class="text-2xl font-semibold mb-4">Payment Submitted</h2>
+
+  <p class="mb-2">Vendor: <strong>{{ vendor.display_name }}</strong></p>
+  <p class="mb-2">Amount: <strong>{{ txn.amount }}</strong></p>
+  <p class="mb-2">Wallet: <strong>{{ txn.wallet.label }} ({{ txn.provider }})</strong></p>
+  <p class="mb-4 text-gray-600">Your payment request is being processed. You will be notified when it is completed.</p>
+
+  <a href="{{ url_for('index') }}" class="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700">Back to Home</a>
+</div>
+{% endblock %}

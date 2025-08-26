@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}MarketPay{% endblock %}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col">
+
+  <!-- Navbar -->
+  <nav class="bg-white shadow p-4 flex justify-between items-center">
+    <a href="{{ url_for('index') }}" class="font-bold text-xl text-blue-600">MarketPay</a>
+    <div class="space-x-4">
+      {% if current_user.is_authenticated %}
+        {% if current_user.role == 'vendor' %}
+          <a href="{{ url_for('vendor_dashboard') }}" class="px-3 py-1 rounded bg-green-500 text-white">Dashboard</a>
+        {% elif current_user.role == 'admin' %}
+          <a href="{{ url_for('admin_dashboard') }}" class="px-3 py-1 rounded bg-red-500 text-white">Admin</a>
+        {% endif %}
+        <a href="{{ url_for('logout') }}" class="px-3 py-1 border rounded">Logout</a>
+      {% else %}
+        <a href="{{ url_for('login') }}" class="px-3 py-1 border rounded">Login</a>
+        <a href="{{ url_for('register') }}" class="px-3 py-1 bg-green-500 text-white rounded">Register</a>
+      {% endif %}
+    </div>
+  </nav>
+
+  <!-- Main content -->
+  <main class="flex-1 p-6">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="mb-4">
+          {% for category, message in messages %}
+            <div class="p-2 mb-2 rounded {% if category=='success' %}bg-green-100 text-green-700{% elif category=='danger' %}bg-red-100 text-red-700{% else %}bg-gray-100 text-gray-700{% endif %}">
+              {{ message }}
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="bg-white p-4 text-center shadow">
+    &copy; {{ 2025 }} MarketPay. All rights reserved.
+  </footer>
+</body>
+</html>

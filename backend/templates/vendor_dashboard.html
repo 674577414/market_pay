@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard - MarketPay{% endblock %}
+{% block content %}
+<h1 class="text-3xl font-bold mb-6">Welcome, {{ vendor.display_name }}</h1>
+
+<!-- Wallets -->
+<div class="mb-6">
+    <h2 class="text-xl font-semibold mb-2">Wallets</h2>
+    <ul class="list-disc ml-5">
+        {% for w in wallets %}
+            <li>{{ w.provider }} - {{ w.wallet_number }} ({{ w.label }})</li>
+        {% else %}
+            <li>No wallets yet</li>
+        {% endfor %}
+    </ul>
+</div>
+
+<!-- QR Codes -->
+<div class="mb-6">
+    <h2 class="text-xl font-semibold mb-2">QR Codes</h2>
+    <ul class="list-disc ml-5">
+        {% for q in qrcodes %}
+            <li>{{ q.label }} - <img src="{{ url_for('uploaded_file', filename=q.file_path.split('/')[-1]) }}" class="h-16 w-16 inline-block"></li>
+        {% else %}
+            <li>No QR codes generated</li>
+        {% endfor %}
+    </ul>
+</div>
+
+<!-- Transactions -->
+<div>
+    <h2 class="text-xl font-semibold mb-2">Recent Transactions</h2>
+    <table class="w-full border border-gray-300">
+        <thead class="bg-gray-200">
+            <tr>
+                <th class="p-2 border">ID</th>
+                <th class="p-2 border">Amount</th>
+                <th class="p-2 border">Wallet</th>
+                <th class="p-2 border">Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for t in transactions %}
+            <tr>
+                <td class="p-2 border">{{ t.id }}</td>
+                <td class="p-2 border">{{ t.amount }}</td>
+                <td class="p-2 border">{{ t.wallet.label }}</td>
+                <td class="p-2 border">{{ t.status }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="4" class="p-2 text-center">No transactions yet</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
